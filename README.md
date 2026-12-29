@@ -15,6 +15,13 @@ With a version-matched integration already running on the camera, choose **Movie
 
 R25 verified 4K 50p on a physical GFX100S II. The longest take contained 3,900 distinct frames over 78 seconds at 20 ms intervals. The owner confirmed normal shutdown. The additional display changes in 1.0 passed host replay and await on-camera confirmation. [Validation notes](validation/README.md)
 
+## Video research
+
+These are experiments for the GFX100S II on firmware 1.20. The current release provides UHD 50p.
+
+- **4∶3 Open Gate at 24p** would give more vertical coverage for reframing, stabilization, and anamorphic shooting. We have seen a moving 4∶3 preview with extra vertical coverage on the camera. The target is a **3840 × 2880, 10-bit H.265 MOV** recorded to SD. Starting and saving a usable Open Gate clip, then returning reliably to live view, still need verification.
+- **8K UHD recording** is a candidate for more detail and room to crop. In host tests the firmware selected a **7680 × 4320** sensor window at **23.98, 24, 25, and 29.97p**. **24p** is the first candidate because the timing model shows more margin than 29.97p. The camera has yet to capture or encode an 8K frame in our tests. The next checks are gain calibration, image processing, and buffer capacity. Downsampling an 8K readout to 4K is a separate possibility that would also need a working scaling path.
+
 ## Source and build
 
 `src/control.c` implements mode selection, calibration checks and recovery. `src/dispatch.S` connects those routines to camera firmware. `src/layout.ld` places the feature sections for 1.20. These are the consolidated inputs used by the UHD50 1.0 build from local revision `570c989ab16094b54de1b71ed1dba81cbe9adf51`.
