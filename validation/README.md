@@ -15,3 +15,5 @@ Phone audio matched DSCF1117. The camera displayed 50P during the take, showed 2
 UHD50 1.0 keeps the R25 entry, sensor logic and recorder sections byte-identical. Host replay exercised both supported standby paths, explicit stock 25p, recording while return was pending and multiple incomplete-return cases. The display replay kept 50P visible across the successful return. The 1.0 display remains unverified on the camera.
 
 The standalone build was compared with the original 1.0 compiler output. All six allocated sections matched byte for byte.
+
+The public SD boot builder reproduced both UHD50 1.0 files byte for byte from a clean source copy and the local 1.20 updater on Apple Silicon. It rejected a wrong updater and refused to overwrite an existing output folder. This was a computer-side reproduction of the existing release.

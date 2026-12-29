@@ -4,3 +4,8 @@
 *.mov
 *.MOV
 .DS_Store
+/firmware/
+/sd-boot/
+/.venv/
+/tools/boot/target/
+__pycache__/
