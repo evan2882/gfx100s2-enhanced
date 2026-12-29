@@ -1,0 +1,6 @@
+/build/
+*.DAT
+*.bin
+*.mov
+*.MOV
+.DS_Store
